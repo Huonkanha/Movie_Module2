@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Movie Gallery App</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+  <div id="app">
+    <header class="header">
+      <div class="header-content">
+        <div class="header-left">
+          <i class="fa-solid fa-film logo-icon"></i>
+          <h1>Movie Gallery</h1>
+        </div>
+        
+        <!-- Profile Section -->
+        <div class="header-right">
+          <div class="profile-section">
+            <label class="profile-upload">
+              <input type="file" id="profileInput" accept="image/*" style="display: none;">
+              <div class="profile-pic" id="profilePic">
+                <i class="fa-solid fa-user"></i>
+              </div>
+            </label>
+            <div class="profile-info">
+              <input type="text" id="usernameInput" placeholder="User name" class="username-input" maxlength="20">
+              <span id="usernameDisplay" class="username-display hidden"></span>
+            </div>
+          </div>
+
+          <!-- Favorites Button -->
+          <button id="favoritesBtn" class="btn-favorites">
+            <i class="fa-regular fa-heart"></i>
+            <span class="fav-text">Favorites</span>
+            <span class="fav-count" id="favCount">0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Search Bar -->
+      <div class="search-section" id="searchSection">
+        <div class="search-bar">
+          <i class="fa-solid fa-magnifying-glass search-icon"></i>
+          <input type="text" id="searchInput" placeholder="Search for movies..." />
+          <button id="searchBtn" class="btn-search">Search</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <div id="favoritesHeader" class="favorites-header hidden">
+        <h2>Your Favorite Movies</h2>
+        <p id="favSubtitle">0 movies saved</p>
+      </div>
+
+      <!-- Loading State -->
+      <div id="loadingState" class="loading-state hidden">
+        <div class="spinner"></div>
+        <p>Searching movies...</p>
+      </div>
+
+      <!-- Error State -->
+      <div id="errorState" class="error-state hidden">
+        <div class="error-box">
+          <p id="errorMessage"></p>
+        </div>
+      </div>
+
+      <!-- Empty State -->
+      <div id="emptyState" class="empty-state">
+        <i class="fa-solid fa-film empty-icon"></i>
+        <p class="empty-title" id="emptyTitle">Search for movies to get started</p>
+        <p class="empty-subtitle">Try searching for: "Inception", "Avatar", "Spider-Man"</p>
+      </div>
+
+      <!-- Movies Grid -->
+      <div id="moviesGrid" class="movies-grid hidden"></div>
+    </main>
+
+    <!-- Modal -->
+    <div id="modal" class="modal hidden">
+      <div class="modal-overlay"></div>
+      <div class="modal-content">
+        <div class="modal-header">
+          <img id="modalPoster" src="" alt="" class="modal-poster">
+          <button id="closeModal" class="close-btn">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="modal-title-row">
+            <div>
+              <h2 id="modalTitle"></h2>
+              <div class="modal-meta" id="modalMeta"></div>
+            </div>
+            <button id="modalFavBtn" class="icon-btn-lg">
+              <i class="fa-regular fa-heart"></i>
+            </button>
+          </div>
+          <p id="modalPlot" class="modal-plot"></p>
+          <div id="modalDetails" class="modal-details"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
